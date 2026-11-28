@@ -1,0 +1,18 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+*.iml
+.idea/
+.vscode/
+# Claves y entornos: nunca se suben
+.env
+.env.*
+**/env.json
+supabase/.temp/
+supabase/.branches/
+# Sistema
+.DS_Store
