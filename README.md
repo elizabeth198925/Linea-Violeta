@@ -67,7 +67,7 @@ Todavía no se ha creado ningún proyecto de Supabase. Cuando se apruebe:
 
 1. Crear un proyecto gratuito en Supabase, en la región más cercana disponible.
 2. Aplicar las migraciones de `supabase/migrations` en orden.
-3. Definir la sal del hash de documentos (nunca en el repositorio):
+3. Definir la sal del hash de documentos: la migración 300 la genera sola en Supabase Vault. En local se usa:
    `alter database postgres set app.doc_hash_salt = '<valor-secreto-largo>';`
 4. Activar el ingreso por teléfono en Authentication. El envío real de SMS necesita un proveedor (Twilio, MessageBird, Vonage), **que tiene costo y requiere aprobación**. Para desarrollo se pueden usar los números de prueba con código fijo de Supabase.
 5. Crear `apps/pasajeras/env.json` (está en `.gitignore`):

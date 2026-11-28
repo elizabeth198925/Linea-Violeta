@@ -192,4 +192,10 @@ select test.expect_error('update public.audit_log set reason = null', '42501', '
 select test.expect_error('delete from public.audit_log', '42501', 'la auditoría no se puede borrar');
 select test.expect_error('truncate public.audit_log', '42501', 'la auditoría no se puede vaciar');
 
+-- Funciones internas no se pueden llamar por RPC.
+set role authenticated;
+select test.expect_error('select public.handle_new_user()', '42501', 'handle_new_user no se expone por RPC');
+select test.expect_error('select private.doc_hash_salt()', '42501', 'la sal no es accesible para usuarias');
+reset role;
+
 \echo 'Todas las pruebas de identidad pasaron'
